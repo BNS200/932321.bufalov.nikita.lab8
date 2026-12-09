@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>Адресная книга — PWA</title>
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/images/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/images/icon-192.png">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="/static/images/icon-192.png" alt="Логотип" class="brand-logo" width="36" height="36">
+        <div>
+          <h1>Адресная книга</h1>
+          <span id="status-badge" class="badge badge-online" role="status">Онлайн</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-install" class="btn btn-secondary hidden" type="button">Установить PWA</button>
+        <button id="btn-add" class="btn btn-primary" type="button">+ Добавить контакт</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="controls" aria-label="Поиск и навигация">
+      <div class="search-box">
+        <label for="search-input" class="visually-hidden">Поиск контактов</label>
+        <input id="search-input" type="search" placeholder="Поиск по имени, телефону, email или заметке..." autocomplete="off">
+        <button id="btn-clear-search" class="btn-icon hidden" type="button" aria-label="Очистить поиск">&times;</button>
+      </div>
+      <nav id="alpha-nav" class="alpha-nav" aria-label="Алфавитный указатель"></nav>
+    </section>
+
+    <section aria-live="polite">
+      <div class="list-meta">
+        <span id="contacts-count">Загрузка...</span>
+      </div>
+      <div id="contacts-container" class="contacts-groups"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <p>Контакты не найдены.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="contact-dialog" class="modal" aria-labelledby="dialog-title">
+    <form id="contact-form" class="modal-form" method="dialog" novalidate>
+      <div class="modal-header">
+        <h2 id="dialog-title">Новый контакт</h2>
+        <button id="btn-close-dialog" class="btn-icon" type="button" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="contact-id">
+        <div class="form-group">
+          <label for="field-name">ФИО / Имя *</label>
+          <input id="field-name" name="full_name" type="text" required maxlength="120" placeholder="Иванов Иван Иванович">
+        </div>
+        <div class="form-group">
+          <label for="field-phone">Телефон *</label>
+          <input id="field-phone" name="phone" type="tel" required maxlength="25" placeholder="+7 (999) 123-45-67">
+        </div>
+        <div class="form-group">
+          <label for="field-email">Email</label>
+          <input id="field-email" name="email" type="email" maxlength="120" placeholder="ivanov@example.com">
+        </div>
+        <div class="form-group">
+          <label for="field-notes">Заметки</label>
+          <textarea id="field-notes" name="notes" rows="3" maxlength="500" placeholder="Должность, адрес или комментарий"></textarea>
+        </div>
+        <p id="form-error" class="form-error hidden" role="alert"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-cancel-dialog" class="btn btn-secondary" type="button">Отмена</button>
+        <button id="btn-save-contact" class="btn btn-primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="view-dialog" class="modal" aria-labelledby="view-title">
+    <div class="modal-form">
+      <div class="modal-header">
+        <h2 id="view-title">Карточка контакта</h2>
+        <button id="btn-close-view" class="btn-icon" type="button" aria-label="Закрыть">&times;</button>
+      </div>
+      <div id="view-body" class="modal-body view-details"></div>
+      <div class="modal-footer">
+        <button id="btn-view-delete" class="btn btn-danger" type="button">Удалить</button>
+        <button id="btn-view-edit" class="btn btn-primary" type="button">Редактировать</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/contacts.js"></script>
+</body>
+</html>
